@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ range first 1 (where site.RegularPages.ByDate.Reverse "Section" "daily") }}
+{{ $fictional := where (transform.Unmarshal (.Resources.GetMatch "data.json").Content).market "kind" "fictional" }}
+<section class="hero"><small>每日晨報　/　{{ .Date.Format "2006.01.02" }}{{ if $fictional }}　·　含虛構示範{{ end }}</small>
+<h1>{{ .Title }}</h1><p>{{ .Description }}</p><a class="cta" href="{{ .RelPermalink }}">閱讀晨報　→</a></section>
+<h2>行情快照</h2><p class="muted">{{ if $fictional }}含虛構資料 · {{ end }}非即時 · {{ dateFormat "01/02 15:04 -0700" .Params.as_of }}</p>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+{{ range first 4 (transform.Unmarshal (.Resources.GetMatch "data.json").Content).market }}
+<div class="box"><small>{{ .name }}</small><strong class="block text-xl">{{ if ne .value nil }}{{ printf "%.2f" (float .value) }}{{ else }}缺值{{ end }}</strong>{{ partial "change" . }}</div>{{ end }}</div>
+{{ end }}
+<h2>近期文章</h2>{{ range first 5 site.RegularPages.ByDate.Reverse }}{{ partial "row" . }}{{ end }}
+<h2>延伸學習</h2><div class="flex flex-wrap gap-4">{{ range slice "learn" "lab" "quiz" }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .Title }} ↗</a>{{ end }}{{ end }}</div>
+{{ end }}

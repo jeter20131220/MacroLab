@@ -1,0 +1,938 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 0
+    },
+    "market": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/quote"
+      },
+      "minItems": 0
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "sources",
+    "market",
+    "components"
+  ],
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{1,64}$"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "accessed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rights": {
+          "enum": [
+            "approved",
+            "pending",
+            "restricted"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "url",
+        "accessed_at",
+        "published_at",
+        "rights"
+      ]
+    },
+    "quote": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{1,64}$"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "change": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change_unit": {
+          "enum": [
+            "percent",
+            "pp",
+            "bp",
+            "absolute"
+          ]
+        },
+        "baseline": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "trading_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed",
+            "continuous",
+            "unknown"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,64}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "verification": {
+          "enum": [
+            "verified",
+            "unverified",
+            "missing",
+            "fictional"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "actual",
+            "expected",
+            "inference",
+            "fictional"
+          ]
+        },
+        "missing_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "value",
+        "unit",
+        "change",
+        "change_unit",
+        "baseline",
+        "observed_at",
+        "trading_date",
+        "status",
+        "source_ids",
+        "verification",
+        "kind",
+        "missing_reason"
+      ]
+    },
+    "component": {
+      "type": "object",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,64}$"
+            },
+            "type": {
+              "const": "market-cards"
+            },
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fallback": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "config": {
+              "$ref": "#/$defs/market-cards"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "title",
+            "revision",
+            "fallback",
+            "config"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,64}$"
+            },
+            "type": {
+              "const": "market-chart"
+            },
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fallback": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "config": {
+              "$ref": "#/$defs/market-chart"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "title",
+            "revision",
+            "fallback",
+            "config"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,64}$"
+            },
+            "type": {
+              "const": "monetary-policy"
+            },
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fallback": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "config": {
+              "$ref": "#/$defs/monetary-policy"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "title",
+            "revision",
+            "fallback",
+            "config"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,64}$"
+            },
+            "type": {
+              "const": "inflation-calculator"
+            },
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fallback": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "config": {
+              "$ref": "#/$defs/inflation-calculator"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "title",
+            "revision",
+            "fallback",
+            "config"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,64}$"
+            },
+            "type": {
+              "const": "liquidity-simulator"
+            },
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fallback": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "config": {
+              "$ref": "#/$defs/liquidity-simulator"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "title",
+            "revision",
+            "fallback",
+            "config"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,64}$"
+            },
+            "type": {
+              "const": "return-calculator"
+            },
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fallback": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "config": {
+              "$ref": "#/$defs/return-calculator"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "title",
+            "revision",
+            "fallback",
+            "config"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,64}$"
+            },
+            "type": {
+              "const": "quiz"
+            },
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fallback": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "config": {
+              "$ref": "#/$defs/quiz"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "title",
+            "revision",
+            "fallback",
+            "config"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,64}$"
+            },
+            "type": {
+              "const": "causal-flow"
+            },
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fallback": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "config": {
+              "$ref": "#/$defs/causal-flow"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "title",
+            "revision",
+            "fallback",
+            "config"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,64}$"
+            },
+            "type": {
+              "const": "checklist"
+            },
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fallback": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "config": {
+              "$ref": "#/$defs/checklist"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "title",
+            "revision",
+            "fallback",
+            "config"
+          ]
+        }
+      ]
+    },
+    "market-cards": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quote_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,64}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "quote_ids"
+      ]
+    },
+    "market-chart": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "line",
+            "bar"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "x": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$"
+                    },
+                    "y": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 5000
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]{1,64}$"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "kind": {
+                "enum": [
+                  "actual",
+                  "fictional"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "points",
+              "source_ids",
+              "kind"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "zoom": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "unit",
+        "series"
+      ]
+    },
+    "monetary-policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "initial": {
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5,
+          "multipleOf": 0.5
+        }
+      },
+      "required": [
+        "initial"
+      ]
+    },
+    "inflation-calculator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "principal": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "rate": {
+          "type": "number",
+          "minimum": -20,
+          "maximum": 100
+        },
+        "years": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "principal",
+        "rate",
+        "years"
+      ]
+    },
+    "liquidity-simulator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "price": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1000000000000
+              },
+              "quantity": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1000000000000
+              }
+            },
+            "required": [
+              "price",
+              "quantity"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "quantity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000000
+        }
+      },
+      "required": [
+        "asks",
+        "quantity"
+      ]
+    },
+    "return-calculator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000000
+        },
+        "scenario": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000
+        }
+      },
+      "required": [
+        "reference",
+        "scenario"
+      ]
+    },
+    "quiz": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{1,64}$"
+              },
+              "type": {
+                "enum": [
+                  "single",
+                  "multiple",
+                  "boolean"
+                ]
+              },
+              "prompt": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]{1,64}$"
+                    },
+                    "label": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "label"
+                  ]
+                },
+                "minItems": 2,
+                "maxItems": 6
+              },
+              "correct_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]{1,64}$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "hint": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "explanation": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "prompt",
+              "options",
+              "correct_ids",
+              "hint",
+              "explanation"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 50
+        }
+      },
+      "required": [
+        "questions"
+      ]
+    },
+    "causal-flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{1,64}$"
+              },
+              "label": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{1,64}$"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{1,64}$"
+              },
+              "label": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "label"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 60
+        }
+      },
+      "required": [
+        "nodes",
+        "edges"
+      ]
+    },
+    "checklist": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{1,64}$"
+              },
+              "label": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  }
+}

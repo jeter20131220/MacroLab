@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0.0",
+  "sources": [],
+  "market": [
+    {
+      "id": "sp500",
+      "name": "S&P500",
+      "value": 4321,
+      "unit": "點",
+      "change": 0.64,
+      "change_unit": "percent",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "unknown",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "id": "nasdaq",
+      "name": "NASDAQ",
+      "value": 15432,
+      "unit": "點",
+      "change": 0.84,
+      "change_unit": "percent",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "unknown",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "id": "sox",
+      "name": "費半",
+      "value": 3200,
+      "unit": "點",
+      "change": 1.25,
+      "change_unit": "percent",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "unknown",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "id": "taiex",
+      "name": "台股",
+      "value": 18900,
+      "unit": "點",
+      "change": -0.35,
+      "change_unit": "percent",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "unknown",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "id": "nikkei",
+      "name": "日經",
+      "value": 32100,
+      "unit": "點",
+      "change": 0,
+      "change_unit": "percent",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "unknown",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "id": "btc",
+      "name": "BTC",
+      "value": 55555,
+      "unit": "USD",
+      "change": -0.8,
+      "change_unit": "percent",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "continuous",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "id": "eth",
+      "name": "ETH",
+      "value": 2222,
+      "unit": "USD",
+      "change": 0.23,
+      "change_unit": "percent",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "continuous",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "id": "dxy",
+      "name": "DXY",
+      "value": 102,
+      "unit": "點",
+      "change": -0.15,
+      "change_unit": "percent",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "unknown",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "id": "us2y",
+      "name": "美國2年債",
+      "value": 3.1,
+      "unit": "%",
+      "change": -5,
+      "change_unit": "bp",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "unknown",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "id": "us10y",
+      "name": "美國10年債",
+      "value": 3.6,
+      "unit": "%",
+      "change": -3,
+      "change_unit": "bp",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "unknown",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "id": "usd-jpy",
+      "name": "USD/JPY",
+      "value": 135,
+      "unit": "JPY",
+      "change": 0.42,
+      "change_unit": "percent",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "unknown",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "id": "usd-twd",
+      "name": "USD/TWD",
+      "value": 30,
+      "unit": "TWD",
+      "change": -0.25,
+      "change_unit": "percent",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "unknown",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "id": "vix",
+      "name": "VIX",
+      "value": 17,
+      "unit": "點",
+      "change": -2,
+      "change_unit": "percent",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "unknown",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "id": "gold",
+      "name": "黃金",
+      "value": 2100,
+      "unit": "USD/盎司",
+      "change": 0.4,
+      "change_unit": "percent",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "unknown",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "id": "wti",
+      "name": "WTI",
+      "value": 72,
+      "unit": "USD/桶",
+      "change": 0.75,
+      "change_unit": "percent",
+      "baseline": "前一日同時",
+      "observed_at": "2026-12-24T07:30:00+09:00",
+      "trading_date": "2026-12-24",
+      "status": "unknown",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    }
+  ],
+  "components": [
+    {
+      "id": "quotes",
+      "type": "market-cards",
+      "title": "全球市場快照",
+      "revision": 1,
+      "fallback": "虛構行情，非即時。採教學假設，無外部來源。",
+      "config": {
+        "quote_ids": [
+          "sp500",
+          "nasdaq",
+          "sox",
+          "taiex",
+          "nikkei",
+          "btc",
+          "eth",
+          "dxy",
+          "us2y",
+          "us10y",
+          "usd-jpy",
+          "usd-twd",
+          "vix",
+          "gold",
+          "wti"
+        ]
+      }
+    },
+    {
+      "id": "line",
+      "type": "market-chart",
+      "title": "美國兩年債殖利率",
+      "revision": 1,
+      "fallback": "三天的虛構觀測值，殖利率以百分比表示。",
+      "config": {
+        "mode": "bar",
+        "unit": "%",
+        "zoom": true,
+        "series": [
+          {
+            "name": "兩年期",
+            "kind": "fictional",
+            "source_ids": [],
+            "points": [
+              {
+                "x": "2026-12-22T07:30:00+09:00",
+                "y": 3.12
+              },
+              {
+                "x": "2026-12-23T07:30:00+09:00",
+                "y": 3.15
+              },
+              {
+                "x": "2026-12-24T07:30:00+09:00",
+                "y": 3.1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "monetary-policy",
+      "type": "monetary-policy",
+      "title": "政策與總體均衡",
+      "revision": 1,
+      "fallback": "自設政策力度 2，其他條件固定，以 AD 與 AS 的交點估算均衡，非預測。",
+      "config": {
+        "initial": 2
+      }
+    },
+    {
+      "id": "power",
+      "type": "inflation-calculator",
+      "title": "十年後的購買力",
+      "revision": 1,
+      "fallback": "假設本金 100,000 元、無利息，年通膨固定 3%，十年後購買力為 100,000 ÷ 1.03¹⁰ ≈ 74,409.39 元。",
+      "config": {
+        "principal": 100000,
+        "rate": 3,
+        "years": 10
+      }
+    },
+    {
+      "id": "liquidity-simulator",
+      "type": "liquidity-simulator",
+      "title": "流動性與滑價",
+      "revision": 1,
+      "fallback": "虛構賣單 100、110 各兩單位，買入 4 單位，不計手續費。",
+      "config": {
+        "asks": [
+          {
+            "price": 100,
+            "quantity": 2
+          },
+          {
+            "price": 110,
+            "quantity": 2
+          }
+        ],
+        "quantity": 4
+      }
+    },
+    {
+      "id": "return-calculator",
+      "type": "return-calculator",
+      "title": "情境報酬率",
+      "revision": 1,
+      "fallback": "參考價 100、情境價 120，不含手續費，非實際收益。",
+      "config": {
+        "reference": 100,
+        "scenario": 120
+      }
+    },
+    {
+      "id": "practice",
+      "type": "quiz",
+      "title": "購買力練習",
+      "revision": 1,
+      "fallback": "先選出答案，再展開解析。",
+      "config": {
+        "questions": [
+          {
+            "id": "q1",
+            "type": "single",
+            "prompt": "年通膨由 4% 降至 3%，平均物價如何變化？",
+            "options": [
+              {
+                "id": "a",
+                "label": "仍在上漲"
+              },
+              {
+                "id": "b",
+                "label": "開始下跌"
+              }
+            ],
+            "correct_ids": [
+              "a"
+            ],
+            "hint": "留意通膨率的正負號。",
+            "explanation": "答案 A。通膨仍為正，物價只是漲得較慢。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "causal-flow",
+      "type": "causal-flow",
+      "title": "因果路徑",
+      "revision": 1,
+      "fallback": "以下關係僅為條件式推論。",
+      "config": {
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "資金成本下降"
+          },
+          {
+            "id": "n1",
+            "label": "借款需求增加"
+          },
+          {
+            "id": "n2",
+            "label": "支出可能增加"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "信用供給充足時"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "資金投入消費時"
+          }
+        ]
+      }
+    },
+    {
+      "id": "checklist",
+      "type": "checklist",
+      "title": "研究檢核",
+      "revision": 1,
+      "fallback": "逐項確認假設與資料。",
+      "config": {
+        "items": [
+          {
+            "id": "i0",
+            "label": "核對資料時間"
+          },
+          {
+            "id": "i1",
+            "label": "辨識虛構與缺值"
+          },
+          {
+            "id": "i2",
+            "label": "列出推翻假設的條件"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{{ if eq .change nil }}{{ .missing_reason }}{{ else }}<span class="{{ if gt .change 0 }}up{{ else if lt .change 0 }}down{{ end }}">{{ if gt .change 0 }}上漲 {{ else if lt .change 0 }}下跌 {{ else }}持平 {{ end }}{{ printf "%+.2f" (float .change) }}{{ if eq .change_unit "percent" }}%{{ else if ne .change_unit "absolute" }}{{ .change_unit }}{{ end }}</span>{{ end }}

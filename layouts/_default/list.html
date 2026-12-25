@@ -1,0 +1,25 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ if eq .Section "daily" }}
+<label>選擇日期 <select id="day"><option value="">全部晨報</option>{{ range .RegularPages.ByDate.Reverse }}<option value="{{ .RelPermalink }}">{{ .Date.Format "2006-01-02" }}</option>{{ end }}</select></label>
+{{ range .RegularPages.GroupByDate "2006 年 01 月" }}<h2>{{ .Key }}</h2>{{ range .Pages }}{{ partial "row" . }}{{ end }}{{ end }}
+{{ else if in (slice "learn" "assets-research") .Section }}
+{{ $terms := slice "CPI" "PCE" "GDP" "PMI" "利率" "失業率" "流動性" }}
+{{ if eq .Section "assets-research" }}{{ $terms = slice "BTC" "ETH" "NVDA" "TSM" }}{{ end }}
+{{ range $terms }}<h2>{{ . }}{{ if eq . "TSM" }}（2330）{{ end }}</h2>
+{{ range where site.RegularPages.ByDate.Reverse "Params.tags" "intersect" (slice .) }}{{ partial "row" . }}{{ else }}尚無相關文章{{ end }}{{ end }}
+{{ else if eq .Section "search" }}
+<form id="search" class="widget flex flex-wrap gap-3" data-url="{{ "pagefind/pagefind.js" | relURL }}">
+<label class="w-full">全文關鍵字<input class="w-full" name="q" type="search"></label>
+<label>起日<input name="from" type="date"></label><label>迄日<input name="to" type="date"></label>
+<fieldset class="w-full"><legend>同時包含標籤</legend>{{ range site.Taxonomies.tags }}<label><input type="checkbox" name="tag" value="{{ .Page.Title }}"> {{ .Page.Title }}</label>{{ end }}</fieldset>
+<button class="cta">搜尋</button><button type="reset">清除篩選</button></form>
+<div id="results" aria-live="polite"></div><noscript>全文搜尋需要 JavaScript，請使用每日晨報歸檔。</noscript>
+{{ else if in (slice "lab" "quiz") .Section }}
+{{ if eq .Section "lab" }}{{ range .RegularPages }}{{ partial "row" . }}{{ end }}{{ end }}
+{{ range site.RegularPages.ByDate.Reverse }}{{ $page := . }}
+{{ range (transform.Unmarshal (.Resources.GetMatch "data.json").Content).components }}
+{{ if or (and (eq $.Section "quiz") (eq .type "quiz")) (and (eq $.Section "lab") (in (slice "inflation-calculator" "return-calculator" "monetary-policy" "liquidity-simulator") .type)) }}
+<a class="row" href="{{ $page.RelPermalink }}#{{ .id }}">{{ $page.Date.Format "2006-01-02" }} · {{ .title }} · {{ delimit $page.Params.tags " / " }}</a>{{ end }}{{ end }}{{ end }}
+{{ else }}{{ range .Pages }}{{ partial "row" . }}{{ end }}{{ end }}
+{{ end }}

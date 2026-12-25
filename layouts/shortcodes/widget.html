@@ -1,0 +1,15 @@
+{{ $data := transform.Unmarshal (.Page.Resources.GetMatch "data.json").Content }}
+{{ range where $data.components "id" (.Get "id") }}
+<section id="{{ .id }}" class="widget"><h3>{{ .title }}</h3><div class="mount" data-pagefind-ignore></div><div class="fallback"><p>{{ .fallback }}</p>
+{{ range .config.questions }}<b>{{ .prompt }}</b>{{ range .options }}<p>{{ upper .id }} · {{ .label }}</p>{{ end }}<details><summary>提示</summary>{{ .hint }}</details><details><summary>答案與解析</summary>{{ range .correct_ids }}{{ upper . }} {{ end }}{{ .explanation }}</details>{{ end }}
+{{ with .config.quote_ids }}<div class="scroll" tabindex="0"><table><thead><tr><th>市場</th><th>數值</th><th>漲跌</th><th>比較基準</th><th>報價時間</th><th>交易日</th><th>狀態</th><th>驗證</th><th>來源</th></tr></thead><tbody>
+{{ range . }}{{ range where $data.market "id" . }}<tr><th>{{ .name }}</th><td>{{ if ne .value nil }}{{ printf "%.2f" (float .value) }} {{ .unit }}{{ else }}{{ .missing_reason }}{{ end }}</td><td>{{ partial "change" . }}</td><td>{{ .baseline }}</td><td>{{ .observed_at }}</td><td>{{ .trading_date }}</td><td>{{ index (dict "continuous" "連續交易" "unknown" "未知" "closed" "休市" "open" "開市") .status }}</td><td>{{ if eq .kind "fictional" }}虛構{{ else }}{{ .verification }}{{ end }}</td><td>{{ delimit .source_ids "、" | default "自設情境" }}</td></tr>{{ end }}{{ end }}</tbody></table></div>{{ end }}
+{{ $widget := . }}
+{{ with site.Data.vite.defaults }}{{ with index . $.Page.Params.report_id }}{{ with index . $widget.id }}<strong>{{ . }}</strong>{{ end }}{{ end }}{{ end }}
+{{ with .config.items }}<ul>{{ range . }}<li>{{ .label }}</li>{{ end }}</ul>{{ end }}
+{{ with .config.nodes }}{{ $nodes := . }}{{ range . }}<p>{{ .label }}</p>{{ end }}
+{{ range $widget.config.edges }}<p>{{ (index (where $nodes "id" .from) 0).label }} → {{ .label }} → {{ (index (where $nodes "id" .to) 0).label }}</p>{{ end }}{{ end }}
+{{ with .config.series }}<p>{{ if where . "kind" "fictional" }}含虛構資料 · {{ end }}{{ $widget.config.unit }}</p><div class="scroll" tabindex="0"><table><thead><tr><th>序列</th><th>時間</th><th>數值</th></tr></thead><tbody>
+{{ range . }}{{ $name := .name }}{{ if eq .kind "fictional" }}{{ $name = printf "%s（虛構）" .name }}{{ end }}{{ range .points }}<tr><td>{{ $name }}</td><td>{{ .x }}</td><td>{{ if eq .y nil }}缺值{{ else }}{{ .y }}{{ end }}</td></tr>{{ end }}{{ end }}
+</tbody></table></div>{{ end }}
+</div></section>{{ end }}

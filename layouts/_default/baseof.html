@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
+<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('macrolab:theme')||'system'}catch{}</script>
+{{ range site.Data.vite.css }}<link rel="stylesheet" href="{{ printf "dist/%s" . | relURL }}">{{ end }}
+<script type="module" src="{{ printf "dist/%s" site.Data.vite.file | relURL }}"></script>
+</head><body>
+<header><div class="bar flex items-center gap-3">
+<details class="md:hidden"><summary>選單</summary>{{ partial "nav" . }}</details>
+<a class="brand" href="{{ "" | relURL }}"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path stroke="var(--paper)" stroke-width="3" fill="none" d="M6 23V10l10 10 10-12v15"/></svg>MacroLab</a>
+<select class="ml-auto" aria-label="主題" id="theme"><option value="system">跟隨系統</option><option value="light">淺色</option><option value="dark">深色</option></select>
+</div></header>
+<div class="shell"><aside class="hidden md:block">{{ partial "nav" . }}</aside>
+<main>{{ block "main" . }}{{ end }}</main>
+{{ if .IsPage }}<aside class="hidden xl:block"><div class="sticky top-6">文章目錄{{ .TableOfContents }}</div></aside>{{ end }}
+</div></body></html>

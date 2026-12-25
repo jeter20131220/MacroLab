@@ -1,0 +1,8 @@
+title = "MacroLab"
+languageCode = "zh-TW"
+defaultContentLanguage = "zh-tw"
+timeZone = "Asia/Tokyo"
+hasCJKLanguage = true
+disableKinds = ["RSS","sitemap"]
+[markup.tableOfContents]
+endLevel = 2

@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article data-report="{{ .Params.report_id }}" data-bundle="{{ (.Resources.GetMatch "data.json").Content }}" data-pagefind-body data-pagefind-filter="section:{{ .Section }}">
+<small>{{ if where (transform.Unmarshal (.Resources.GetMatch "data.json").Content).market "kind" "fictional" }}含虛構教學情境　/　{{ end }}<span data-pagefind-meta="date">{{ .Date.Format "2006-01-02" }}</span>　·　約 {{ .ReadingTime }} 分鐘</small>
+<h1 data-pagefind-meta="title">{{ .Title }}</h1>
+<p class="muted">資料截止 {{ dateFormat "2006-01-02 15:04 -0700" .Params.as_of }} · 非即時</p>
+<div class="flex flex-wrap gap-3">{{ range .GetTerms "tags" }}<a data-pagefind-filter="tag" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
+<details class="xl:hidden"><summary>文章目錄</summary>{{ replace .TableOfContents "TableOfContents" "CompactContents" | safeHTML }}</details>
+{{ .Content }}
+<h2>資料來源</h2>{{ range (transform.Unmarshal (.Resources.GetMatch "data.json").Content).sources }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}無外部來源。{{ end }}
+</article>
+<div class="flex justify-between">{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← 上一篇 {{ .Title }}</a>{{ end }}{{ with .NextInSection }}<a href="{{ .RelPermalink }}">下一篇 {{ .Title }} →</a>{{ end }}</div>
+{{ end }}

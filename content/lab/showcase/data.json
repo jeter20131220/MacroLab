@@ -1,0 +1,458 @@
+{
+  "schema_version": "1.0.0",
+  "sources": [],
+  "market": [
+    {
+      "name": "教學成長指數",
+      "id": "q0",
+      "value": 105,
+      "unit": "點",
+      "change": 5,
+      "change_unit": "percent",
+      "baseline": "較前收盤",
+      "observed_at": "2026-12-22T16:00:00+09:00",
+      "trading_date": "2026-12-22",
+      "status": "closed",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "name": "教學價值指數",
+      "id": "q1",
+      "value": 97,
+      "unit": "點",
+      "change": -3,
+      "change_unit": "percent",
+      "baseline": "較前收盤",
+      "observed_at": "2026-12-22T16:00:00+09:00",
+      "trading_date": "2026-12-22",
+      "status": "closed",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "name": "教學價差",
+      "id": "q2",
+      "value": 0,
+      "unit": "點",
+      "change": 0,
+      "change_unit": "percent",
+      "baseline": "較前收盤",
+      "observed_at": "2026-12-22T16:00:00+09:00",
+      "trading_date": "2026-12-22",
+      "status": "closed",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": null
+    },
+    {
+      "name": "教學商品",
+      "id": "q3",
+      "value": null,
+      "unit": "點",
+      "change": null,
+      "change_unit": "percent",
+      "baseline": "較前收盤",
+      "observed_at": null,
+      "trading_date": null,
+      "status": "unknown",
+      "source_ids": [],
+      "verification": "fictional",
+      "kind": "fictional",
+      "missing_reason": "未提供模擬報價"
+    }
+  ],
+  "components": [
+    {
+      "id": "market-cards",
+      "type": "market-cards",
+      "title": "行情卡片",
+      "revision": 1,
+      "fallback": "虛構行情，含休市、持平及缺值。",
+      "config": {
+        "quote_ids": [
+          "q0",
+          "q1",
+          "q2",
+          "q3"
+        ]
+      }
+    },
+    {
+      "id": "line",
+      "type": "market-chart",
+      "title": "走勢比較",
+      "revision": 1,
+      "fallback": "虛構指數，第三期成長指數缺值。",
+      "config": {
+        "mode": "line",
+        "unit": "點",
+        "zoom": true,
+        "series": [
+          {
+            "name": "教學成長指數",
+            "kind": "fictional",
+            "source_ids": [],
+            "points": [
+              {
+                "x": "2026-12-16T16:00:00+09:00",
+                "y": 90
+              },
+              {
+                "x": "2026-12-17T16:00:00+09:00",
+                "y": 92
+              },
+              {
+                "x": "2026-12-18T16:00:00+09:00",
+                "y": null
+              },
+              {
+                "x": "2026-12-19T16:00:00+09:00",
+                "y": 95
+              },
+              {
+                "x": "2026-12-20T16:00:00+09:00",
+                "y": 98
+              },
+              {
+                "x": "2026-12-21T16:00:00+09:00",
+                "y": 100
+              },
+              {
+                "x": "2026-12-22T16:00:00+09:00",
+                "y": 105
+              }
+            ]
+          },
+          {
+            "name": "教學價值指數",
+            "kind": "fictional",
+            "source_ids": [],
+            "points": [
+              {
+                "x": "2026-12-16T16:00:00+09:00",
+                "y": 94
+              },
+              {
+                "x": "2026-12-17T16:00:00+09:00",
+                "y": 96
+              },
+              {
+                "x": "2026-12-18T16:00:00+09:00",
+                "y": 98
+              },
+              {
+                "x": "2026-12-19T16:00:00+09:00",
+                "y": 96
+              },
+              {
+                "x": "2026-12-20T16:00:00+09:00",
+                "y": 95
+              },
+              {
+                "x": "2026-12-21T16:00:00+09:00",
+                "y": 100
+              },
+              {
+                "x": "2026-12-22T16:00:00+09:00",
+                "y": 97
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar",
+      "type": "market-chart",
+      "title": "分期比較",
+      "revision": 1,
+      "fallback": "虛構指數，第三期成長指數缺值。",
+      "config": {
+        "mode": "bar",
+        "unit": "點",
+        "zoom": false,
+        "series": [
+          {
+            "name": "教學成長指數",
+            "kind": "fictional",
+            "source_ids": [],
+            "points": [
+              {
+                "x": "2026-12-16T16:00:00+09:00",
+                "y": 90
+              },
+              {
+                "x": "2026-12-17T16:00:00+09:00",
+                "y": 92
+              },
+              {
+                "x": "2026-12-18T16:00:00+09:00",
+                "y": null
+              },
+              {
+                "x": "2026-12-19T16:00:00+09:00",
+                "y": 95
+              },
+              {
+                "x": "2026-12-20T16:00:00+09:00",
+                "y": 98
+              },
+              {
+                "x": "2026-12-21T16:00:00+09:00",
+                "y": 100
+              },
+              {
+                "x": "2026-12-22T16:00:00+09:00",
+                "y": 105
+              }
+            ]
+          },
+          {
+            "name": "教學價值指數",
+            "kind": "fictional",
+            "source_ids": [],
+            "points": [
+              {
+                "x": "2026-12-16T16:00:00+09:00",
+                "y": 94
+              },
+              {
+                "x": "2026-12-17T16:00:00+09:00",
+                "y": 96
+              },
+              {
+                "x": "2026-12-18T16:00:00+09:00",
+                "y": 98
+              },
+              {
+                "x": "2026-12-19T16:00:00+09:00",
+                "y": 96
+              },
+              {
+                "x": "2026-12-20T16:00:00+09:00",
+                "y": 95
+              },
+              {
+                "x": "2026-12-21T16:00:00+09:00",
+                "y": 100
+              },
+              {
+                "x": "2026-12-22T16:00:00+09:00",
+                "y": 97
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "monetary-policy",
+      "type": "monetary-policy",
+      "title": "政策與總體均衡",
+      "revision": 1,
+      "fallback": "其他條件固定，假設力度 2。AD：P = 220 − Y，AS：P = Y，基準 (100, 100)。非預測。",
+      "config": {
+        "initial": 2
+      }
+    },
+    {
+      "id": "inflation-calculator",
+      "type": "inflation-calculator",
+      "title": "通膨與購買力",
+      "revision": 1,
+      "fallback": "本金 100,000 元，固定年通膨 3%，無利息，經過 10 年。",
+      "config": {
+        "principal": 100000,
+        "rate": 3,
+        "years": 10
+      }
+    },
+    {
+      "id": "liquidity-simulator",
+      "type": "liquidity-simulator",
+      "title": "流動性與滑價",
+      "revision": 1,
+      "fallback": "賣價 100 和 110 各兩單位，買入三單位，無手續費。",
+      "config": {
+        "asks": [
+          {
+            "price": 100,
+            "quantity": 2
+          },
+          {
+            "price": 110,
+            "quantity": 2
+          }
+        ],
+        "quantity": 3
+      }
+    },
+    {
+      "id": "return-calculator",
+      "type": "return-calculator",
+      "title": "情境報酬率",
+      "revision": 1,
+      "fallback": "參考價 100，情境價 120，未計費用，不代表實際持倉。",
+      "config": {
+        "reference": 100,
+        "scenario": 120
+      }
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "概念小測驗",
+      "revision": 1,
+      "fallback": "先作答，再查看解析。",
+      "config": {
+        "questions": [
+          {
+            "id": "q0",
+            "type": "single",
+            "prompt": "物價上漲、現金不變，購買力如何變化？",
+            "options": [
+              {
+                "id": "a",
+                "label": "下降"
+              },
+              {
+                "id": "b",
+                "label": "上升"
+              }
+            ],
+            "correct_ids": [
+              "a"
+            ],
+            "hint": "比較可買的數量。",
+            "explanation": "每件商品更貴，相同現金能買到的數量變少。"
+          },
+          {
+            "id": "q1",
+            "type": "multiple",
+            "prompt": "本例買入三單位，哪些敘述正確？",
+            "options": [
+              {
+                "id": "a",
+                "label": "全部成交"
+              },
+              {
+                "id": "b",
+                "label": "總成本為 310"
+              },
+              {
+                "id": "c",
+                "label": "均價為 100"
+              }
+            ],
+            "correct_ids": [
+              "a",
+              "b"
+            ],
+            "hint": "先取最低價兩單位。",
+            "explanation": "兩單位各 100，另一單位 110，均價約 103.33。"
+          },
+          {
+            "id": "q2",
+            "type": "boolean",
+            "prompt": "虛構模型的均衡必然在現實發生嗎？",
+            "options": [
+              {
+                "id": "true",
+                "label": "是"
+              },
+              {
+                "id": "false",
+                "label": "否"
+              }
+            ],
+            "correct_ids": [
+              "false"
+            ],
+            "hint": "留意模型假設。",
+            "explanation": "現實中的其他條件也可能改變。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "causal-flow",
+      "type": "causal-flow",
+      "title": "因果路徑",
+      "revision": 1,
+      "fallback": "以下關係僅為條件式推論。",
+      "config": {
+        "nodes": [
+          {
+            "id": "n0",
+            "label": "資金成本下降"
+          },
+          {
+            "id": "n1",
+            "label": "借款需求增加"
+          },
+          {
+            "id": "n2",
+            "label": "支出可能增加"
+          }
+        ],
+        "edges": [
+          {
+            "from": "n0",
+            "to": "n1",
+            "label": "信用供給充足時"
+          },
+          {
+            "from": "n1",
+            "to": "n2",
+            "label": "資金投入消費時"
+          }
+        ]
+      }
+    },
+    {
+      "id": "solo",
+      "type": "causal-flow",
+      "title": "單一觀察點",
+      "revision": 1,
+      "fallback": "獨立節點，尚未建立因果關係。",
+      "config": {
+        "nodes": [
+          {
+            "id": "x",
+            "label": "觀察信用供給"
+          }
+        ],
+        "edges": []
+      }
+    },
+    {
+      "id": "checklist",
+      "type": "checklist",
+      "title": "研究檢核",
+      "revision": 1,
+      "fallback": "逐項確認假設與資料。",
+      "config": {
+        "items": [
+          {
+            "id": "i0",
+            "label": "核對資料時間"
+          },
+          {
+            "id": "i1",
+            "label": "辨識虛構與缺值"
+          },
+          {
+            "id": "i2",
+            "label": "列出推翻假設的條件"
+          }
+        ]
+      }
+    }
+  ]
+}
