@@ -2,6 +2,13 @@
 
 網站使用預設專案路徑 /MacroLab/。本倉庫的 main 使用 GitHub noreply 署名及獨立發布歷史。首發範圍限虛構教學資料，沒有自訂網域。
 
+## 首次發布基準
+
+- [正式網站](https://jeter20131220.github.io/MacroLab/) · [首次發布 d925004](https://github.com/jeter20131220/MacroLab/commit/d925004424a56b798ad055b1c4766584d21e59e4) · [成功的手動執行](https://github.com/jeter20131220/MacroLab/actions/runs/51730196057)
+- 已啟用 HTTPS，github-pages 環境限 main。push 僅驗證，文件更新不會自動改變正式站。日常更新請直接使用第 4 節。
+- 目前的復原基準是首次成功的發布 SHA。成品有保存期限，過期後應使用已核准的來源版本重建。Pagefind 的索引檔名可能因建置平台而異，請整套還原，勿混用兩次建置的搜尋檔。
+- 首次驗收以隔離副本測試非法資料並還原實際 Pages artifact，未將正式站切換到其他修訂。若需回滾，按第 5 節操作。
+
 ## 1. 發布前審查
 
 只從已核對的公開分支發布。先檢查 git status、remote、署名及本次提交差異，避免合併未審查的歷史。不要把密鑰、個資、真實持倉、未獲授權資料或私人草稿提交到公開倉庫。檢查文章、附件及 ZIP，並使用 Gitleaks 等工具檢查。自動掃描不能取代人工審閱。

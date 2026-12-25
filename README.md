@@ -4,6 +4,10 @@
 
 靜態研究筆記。全部示範行情、新聞、事件與練習均為虛構。禁止把此版本當作真實行情發布工具。
 
+## 正式網站
+
+[首次正式部署](https://github.com/jeter20131220/MacroLab/actions/runs/51730196057) 已通過驗收。使用 GitHub Pages 預設 HTTPS 網址與 `/MacroLab/` 路徑。正式站的 [歸檔](https://jeter20131220.github.io/MacroLab/daily/)、[搜尋](https://jeter20131220.github.io/MacroLab/search/) 與 [題庫](https://jeter20131220.github.io/MacroLab/quiz/) 可直接使用。詳見 [驗收紀錄](PROGRESS.md)。
+
 ## 每日更新
 
 新增 `content/daily/YYYY-MM-DD/index.md` 與 `data.json`，執行 `npm run validate && npm test && npm run build`。先檢查兩檔和授權，再提交至 main。推送只會驗證，正式發布由管理者在 Actions → MacroLab Pages → Run workflow 選 main 並勾選 publish。詳見 [匯入指南](CONTENT_IMPORT_GUIDE.md)。
